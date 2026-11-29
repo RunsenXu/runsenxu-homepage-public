@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
+  <!-- Replace the content tag with appropriate information -->
+  <meta name="description" content="This work introduces PointLLM, a multi-modal large language model capable of understanding colored point clouds of objects. It perceives object types, geometric structures, and appearance without concerns for ambiguous depth, occlusion, or viewpoint dependency.">
+  <meta property="og:title" content="PointLLM: Empowering Large Language Models to Understand Point Clouds"/>
+  <meta property="og:description" content="This work introduces PointLLM, a multi-modal large language model capable of understanding colored point clouds of objects. It perceives object types, geometric structures, and appearance without concerns for ambiguous depth, occlusion, or viewpoint dependency.">
+  <meta property="og:url" content="https://pointllm.github.io"/>
+  
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
+  <meta property="og:image" content="static/images/teaser.png" />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+
+  <meta name="twitter:title" content="PointLLM: Empowering Large Language Models to Understand Point Clouds">
+  <meta name="twitter:description" content="Introducing PointLLM, a multi-modal large language model capable of understanding 3D point clouds.">
+
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
+  <meta name="twitter:image" content="static/images/teaser.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Keywords for your paper to be indexed by-->
+  <meta name="keywords" content="PointLLM, Large Language Models, Multi-modal Large Language Models, Point Clouds, Point Cloud Understanding, Natural Language Processing, 3D Object Understanding">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>PointLLM: Empowering Large Language Models to Understand Point Clouds</title>
+  <link rel="icon" type="image/x-icon" href="static/images/icon.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+  <script
+	type="module"
+	src="https://gradio.s3-us-west-2.amazonaws.com/3.41.2/gradio.js"
+  ></script>
+</head>
+
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://runsenxu.com">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://runsenxu.com/projects/Multi-SpatialMLLM/">
+            Multi-SpatialMLLM
+          </a>
+          <a class="navbar-item" href="https://runsenxu.com/projects/VLM-Grounder/">
+            VLM-Grounder
+          </a>
+          <a class="navbar-item" href="https://runsenxu.com/projects/MMSI_Bench/">MMSI-Bench</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-3 publication-title">
+              <img src="static/images/icon.png" alt="Icon Goat" style="vertical-align: middle; width: 46px; height: 46px;">
+              PointLLM: Empowering Large Language Models to Understand Point Clouds
+            </h1>
+            <div class="is-size-5 publication-authors">
+              <!-- Paper authors -->
+              <span class="author-block">
+                <a href="https://runsenxu.com" target="_blank">Runsen Xu<sup>1,2</sup></a>,</span>
+              <span class="author-block">
+                <a href="https://guanfang12.github.io" target="_blank">Xiaolong Wang<sup>3</sup></a>,</span>
+              <span class="author-block">
+                <a href="https://tai-wang.github.io" target="_blank">Tai Wang<sup>2</sup></a>,</span>
+              <span class="author-block">
+                <a href="http://yilunchen.com/about" target="_blank">Yilun Chen<sup>2</sup></a>,</span>
+              <span class="author-block">
+                <a href="https://oceanpang.github.io" target="_blank">Jiangmiao Pang<sup>2</sup><sup>✉️</sup></a>,</span>
+              <span class="author-block">
+                <a href="http://dahua.site" target="_blank">Dahua Lin<sup>1,2</sup></a>
+              </span>
+            </div>
+            
+            <div class="is-size-6 publication-authors">
+              <span class="author-block">The Chinese University of Hong Kong<sup>1</sup>, Shanghai AI Laboratory<sup>2</sup>, Zhejiang University<sup>3</sup><br></span>
+            </div>
+
+            <div class="column has-text-centered">
+                    <div class="publication-links">
+                         <!-- Arxiv PDF link -->
+                      <span class="link-block">
+                        <a href="https://arxiv.org/pdf/2308.16911.pdf" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span>
+
+                  <!-- Github link -->
+                  <span class="link-block">
+                    <a href="https://github.com/OpenRobotLab/PointLLM" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                <!-- ArXiv abstract Link -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2308.16911" target="_blank" 
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+                </span>
+
+                <!-- Models -->
+                <span class="link-block">
+                  <a href="https://huggingface.co/RunsenXu" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-database"></i>
+                  </span>
+                  <span>Model</span>
+                  </a>
+                </span>
+                
+                <!-- Datasets -->
+                <span class="link-block">
+                  <a href="https://huggingface.co/datasets/Runsen/PointLLM/tree/main" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-database"></i>
+                  </span>
+                  <span>Dataset</span>
+                  </a>
+                </span>
+
+                <!-- Demo -->
+                <span class="link-block">
+                  <a href="http://101.230.144.196" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-laptop-code"></i>
+                </span>
+                <span>Demo</span>
+                </a>
+                </span>
+            </div>
+            <br>
+            <div class="is-size-5">
+                <span><strong>ECCV 2024 Best Paper Candidate</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser Image -->
+<section class="hero teaser teaser-top-padding">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video poster="" id="tree" autoplay controls muted loop height="100%">
+        <source src="static/videos/Demo_1080K.mov"
+        type="video/mp4">
+      </video>
+      <p class="subtitle has-text-centered teaser-caption-margin" style="font-size:1.05em;">
+        <strong>PointLLM is online! Try it at <a url=http://101.230.144.196.>http://101.230.144.196</a></strong>. You can chat with PointLLM about the models of the Objaverse dataset or about your own point clouds!
+      </p>
+      <p></p>
+      <img src="static/images/teaser.png" alt="Teaser Image" style="width:100%; margin:auto; display:block;">
+      <div style="width: 100%; margin: auto;">
+        <p class="subtitle has-text-centered teaser-caption-margin" style="font-size:1.05em;">
+          <strong>PointLLM:</strong> a multi-modal large language model capable of understanding colored point clouds of objects. It perceives object types, geometric structures, and appearance without concerns for ambiguous depth, occlusion, or viewpoint dependency.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End teaser image -->
+
+
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <!-- <gradio-app
+      src="http://101.230.144.196:7810"
+      eager="true"
+    ></gradio-app> -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            The unprecedented advancements in Large Language Models (LLMs) have created a profound impact on natural language processing but are yet to fully embrace the realm of 3D understanding. This paper introduces PointLLM, a preliminary effort to fill this gap, thereby enabling LLMs to understand point clouds and offering a new avenue beyond 2D visual data. 
+          </p>
+          <p>
+            <strong>PointLLM processes colored object point clouds with human instructions and generates contextually appropriate responses</strong>, illustrating its grasp of point clouds and common sense. Specifically, it leverages a point cloud encoder with a powerful LLM to effectively fuse geometric, appearance, and linguistic information.
+          </p>
+          <p>
+            <strong>We collect a novel dataset comprising 660K simple and 70K complex point-text instruction pairs to enable a two-stage training strategy</strong>: initially aligning latent spaces and subsequently instruction-tuning the unified model.
+          </p>
+          <p>
+            <strong>To rigorously evaluate our model's perceptual abilities and its generalization capabilities, we establish two benchmarks: Generative 3D Object Classification and 3D Object Captioning, assessed through three different methods</strong>, including human evaluation, GPT-4/ChatGPT evaluation, and traditional metrics. Experiment results show that PointLLM demonstrates superior performance over existing 2D baselines. Remarkably, in human-evaluated object captioning tasks, PointLLM outperforms human annotators in over 50% of the samples.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Model Architecture</h2>
+        <div class="content has-text-justified">
+          <p>
+          The point encoder extracts features from the input point cloud and projects them to the latent space of the LLM backbone. The LLM backbone processes sequences of point tokens and text tokens, and generates the predicted tokens as the output.
+          </p>
+          <img src="static/images/model.jpg" alt="Model Architecture" style="width:100%; margin:auto; display:block;">
+          <p>
+          <strong>Please refer to our paper for data collection, model training, as well as benchmarks and evaluation.</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Experiment Results</h2>
+        <div class="content has-text-justified">
+          <ol>
+          <li>
+          <strong>Generative 3D object classification results on the ModelNet40 test split and Objaverse datasets.</strong> The results show the classification accuracy for different models, under the Instruction-typed (I) prompt "What is this?" and the Completion-typed (C) prompt "This is an object of ".
+          </li>
+          <img src="static/images/experiment_cls.jpg" alt="Experiment Results of Classification" style="width:100%; margin:auto; display:block;">
+          <p> </p>
+          <li>
+          <strong>3D object captioning results on Objaverse.</strong> Models are evaluated using human evaluation, GPT-4 evaluation, and traditional metrics. A primary focus is placed on human and GPT-4 evaluation, along with data-driven metrics (Sentence-BERT and SimCSE), as conventional measures like BLEU, ROUGE-L, and METEOR may not sufficiently capture the semantic richness and diversity of the generated captions.
+          </li>
+          <img src="static/images/experiment_cap.jpg" alt="Experiment Results of Captioning" style="width:100%; margin:auto; display:block;">
+        </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Qualitative Comparisons</h2>
+        <div class="content has-text-justified">
+          <strong>Qualitative comparisons with InstructBLIP and ground truths on our benchmark.</strong> Samples 1-2 and 3-4 show classification on ModelNet40 and Objaverse, respectively. Samples 5-6 show object captioning on Objaverse. The first image of each sample is the input of InstructBLIP and we also show point clouds from other views for reference. These samples show our PointLLM produces more accurate and detailed results than image-based InstructBLIP and even human-annotated ground truths.
+          <img src="static/images/qualitative_comparisons.jpg" alt="Qualitative Comparisons" style="width:100%; margin:auto; display:block;">
+        </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Image carousel -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container is-centered has-text-centered">
+      <h2 class="title is-5">Dialogue Examples</h2>
+      <div id="results-carousel" class="carousel results-carousel", style="width: 90%; margin: auto;">
+       <div class="item">
+        <img src="static/images/dialogue_1.jpg" alt="Dialogue 1"/>
+      </div>
+      <div class="item">
+        <img src="static/images/dialogue_2.jpg" alt="Dialogue 2"/>
+      </div>
+      <div class="item">
+        <img src="static/images/dialogue_3.jpg" alt="Dialogue 3"/>
+     </div>
+     <div class="item">
+      <img src="static/images/dialogue_4.jpg" alt="Dialogue 4"/>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+<!-- End image carousel -->
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@inproceedings{xu2024pointllm,
+title={PointLLM: Empowering Large Language Models to Understand Point Clouds},
+author={Xu, Runsen and Wang, Xiaolong and Wang, Tai and Chen, Yilun and Pang, Jiangmiao and Lin, Dahua},
+booktitle={ECCV},
+year={2024}
+}</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="content is-small">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+          </p>
+          <div style="display: flex; justify-content: center;">
+            <script type="text/javascript" src="//rf.revolvermaps.com/0/0/8.js?i=58cy7i47cit&amp;m=0&amp;c=fc0303&amp;cr1=ffffff&amp;f=arial&amp;l=33&amp;s=170&amp;bv=100" async="async"></script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+</html>

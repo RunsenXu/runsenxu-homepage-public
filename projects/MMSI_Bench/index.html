@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners -->
+  <meta name="description" content="MMSI-Bench is a benchmark for Multi-Image Spatial Intelligence, evaluating MLLMs' ability for spatial reasoning across images.">
+  <meta property="og:title" content="MMSI-Bench: A Benchmark for Multi-Image Spatial Intelligence"/>
+  <meta property="og:description" content="MMSI-Bench is a VQA benchmark dedicated to multi-image spatial intelligence, featuring 1,000 challenging questions annotated by six 3D vision researchers from diverse real-world scene images.">
+  <meta property="og:url" content="https://runsenxu.com/projects/MMSI_Bench/"/>
+  <meta property="og:image" content="static/images/teaser.jpg" />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:title" content="MMSI-Bench: A Benchmark for Multi-Image Spatial Intelligence">
+  <meta name="twitter:description" content="MMSI-Bench: A VQA benchmark for evaluating multi-image spatial intelligence in MLLMs.">
+  <meta name="twitter:image" content="static/images/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="MMSI-Bench, Multi-Image Spatial Intelligence, MLLM, VQA, Spatial Reasoning, Computer Vision, Benchmark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>MMSI-Bench: A Benchmark for Multi-Image Spatial Intelligence</title>
+  <link rel="icon" type="image/x-icon" href="static/images/icon.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+</head>
+
+<body>
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://runsenxu.com">
+        <span class="icon">
+          <i class="fas fa-home"></i>
+        </span>
+      </a>
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">More Research</a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://runsenxu.com/projects/PointLLM/">PointLLM</a>
+          <a class="navbar-item" href="https://runsenxu.com/projects/Multi-SpatialMLLM/">Multi-SpatialMLLM</a>
+          <a class="navbar-item" href="https://runsenxu.com/projects/VLM-Grounder/">VLM-Grounder</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-3 publication-title">
+            <img src="static/images/icon.png" alt="MMSI-Bench Logo" style="vertical-align: middle; width: 46px; height: 46px;">
+            MMSI-Bench: A Benchmark for Multi-Image Spatial Intelligence
+          </h1>
+          <div class="is-size-5 publication-authors">
+          <!-- Paper authors -->
+          <span class="author-block">
+            <a href="https://github.com/sihany077" target="_blank">
+              Sihan Yang<sup>1*</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://runsenxu.com" target="_blank">
+              Runsen Xu<sup>1,2*‡</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://github.com/kuaikuaixym" target="_blank">
+              Yiman Xie<sup>1,3</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://yangsizhe.github.io/" target="_blank">
+              Sizhe Yang<sup>1,2</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://github.com/Mor-Li" target="_blank">
+              Mo Li<sup>1,4</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://mail.sjtu.edu.cn/zimbra/mail#1" target="_blank">
+              Jingli Lin<sup>1,5</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://github.com/ZCMax" target="_blank">
+              Chenming Zhu<sup>1,6</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://xiaochenchen.com/" target="_blank">
+              Xiaochen Chen<sup>7</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://kennymckormick.github.io/" target="_blank">
+              Haodong Duan<sup>1</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://openreview.net/profile?id=~Xiangyu_Yue1" target="_blank">
+              Xiangyu Yue<sup>1,2</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="http://dahua.site/" target="_blank">
+              Dahua Lin<sup>1,2</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://tai-wang.github.io/" target="_blank">
+              Tai Wang<sup>1†</sup>
+            </a>,
+          </span>
+          <span class="author-block">
+            <a href="https://oceanpang.github.io/" target="_blank">
+              Jiangmiao Pang<sup>1†</sup>
+            </a>
+          </span>
+        </div>
+
+        <div class="is-size-6 publication-authors">
+          <span class="author-block">
+            <span>Shanghai AI Laboratory<sup>1</sup>, </span>
+            <span>The Chinese University of Hong Kong<sup>2</sup>, </span>
+            <span>Zhejiang University<sup>3</sup>, </span>
+            <span>Tsinghua University<sup>4</sup>, </span>
+            <span>Shanghai Jiaotong University<sup>5</sup>, </span>
+            <span>University of Hong Kong<sup>6</sup>, </span>
+            <span>Beijing Normal University<sup>7</sup></span>
+            <br>
+            <span>
+              <sup>*</sup>Equal Contribution&nbsp;&nbsp;
+              <sup>‡</sup>Project Lead&nbsp;&nbsp;
+              <sup>†</sup>Corresponding Author
+            </span>
+          </span>
+        </div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- <span class="link-block">
+                <a href="https://runsenxu.com/projects/MMSI_Bench/" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-globe"></i></span>
+                  <span>Homepage</span>
+                </a>
+              </span> -->
+              <!-- Arxiv PDF link -->
+              <span class="link-block">
+              <a href="https://arxiv.org/pdf/2505.23764" target="_blank"
+              class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <i class="fas fa-file-pdf"></i>
+              </span>
+              <span>Paper</span>
+            </a>
+          </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/datasets/RunsenXu/MMSI-Bench" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-database"></i></span>
+                  <span>Dataset</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/OpenRobotLab/MMSI-Bench" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2505.23764" target="_blank" 
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                  <i class="ai ai-arxiv"></i>
+                </span>
+                <span>arXiv</span>
+              </a>
+              </span>
+            </div>
+            <br>
+            <div class="is-size-5">
+                <span><strong>ICLR 2026</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser Image -->
+<section class="hero teaser teaser-top-padding">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="static/images/teaser.jpg" alt="Teaser Image" style="width:100%; margin:auto; display:block;">
+      <p class="subtitle has-text-centered teaser-caption-margin" style="font-size:1.05em;">
+        <strong>MMSI-Bench</strong> is a VQA benchmark dedicated to multi-image spatial intelligence, featuring 1,000 challenging questions annotated by six 3D vision researchers from diverse real-world scene images.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- End teaser image -->
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            <strong>MMSI-Bench</strong> is a VQA benchmark dedicated to multi-image spatial intelligence. Six 3D-vision researchers spent more than 300 hours crafting 1,000 challenging multiple-choice questions from over 120,000 images, each paired with carefully designed distractors and step-by-step reasoning annotations.
+          </p>
+          <p>
+            We conduct extensive experiments and evaluate 34 open-source and proprietary MLLMs, observing a wide gap: the strongest open-source model attains roughly 30% accuracy, OpenAI's o3 model reaches 41%, while humans score 97%. These results highlight the challenge and the substantial headroom for future research. We also provide an automated error analysis pipeline that diagnoses four dominant failure modes, offering insights for advancing multi-image spatial intelligence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+<!-- Why -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Why MMSI-Bench?</h2>
+        <div class="content has-text-justified">
+          There are several concurrent works on building spatial intelligence benchmarks for MLLMs. Our MMSI-Bench possesses the following unique features:
+          <p>
+            <strong>1. Multi-image.</strong> We target multi-image spatial reasoning: each of the ten fundamental tasks involves two images, while the multi-step reasoning tasks use more.<br>
+            <strong>2. High quality.</strong> Every question is fully human-designed—selecting images, crafting questions, carefully designing distractors, and annotating step-by-step reasoning processes.<br>
+            <strong>3. Aligned with real-world scenarios.</strong> All images depict real-world scenes from domains such as autonomous driving, robotic manipulation, and scene scanning, and every question demands real-world scene understanding and reasoning. We do not use any synthetic data.<br>
+            <strong>4. Comprehensive and challenging.</strong> We benchmark 34 MLLMs—nearly all leading proprietary and open-source models—and observe a large gap between model and human performance. Most open-source models perform at roughly random-choice level. To the best of our knowledge, our benchmark shows the largest reported model-human gap.<br>
+            <strong>5. Reasoning processes.</strong> Each sample is annotated with a step-by-step reasoning trace that justifies the correct answer and helps diagnose model errors.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+<!-- Category Pie Chart -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Task Categories</h2>
+        <div class="content has-text-justified">
+          <p>MMSI-Bench categorizes tasks around three core spatial elements: camera, object, and region, focusing on their positional relationships, attributes, and motion. There are six types of positional relationships: camera-camera, camera-object, camera-region, object-object, object-region, and region-region. The benchmark also includes two types of attributes (measurement and appearance), two types of motion (camera and object), and one multi-step reasoning category. All questions require reasoning across multiple images and cannot be answered from a single image alone.</p>
+          <img src="static/images/category_pie.jpg" alt="Category Pie Chart" style="width:57%; margin:auto; display:block;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Representative Samples Section -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Representative Task Samples</h2>
+        <div class="content has-text-justified">
+          <img src="static/images/example_11.jpg" alt="Representative MMSI-Bench Samples" style="width:100%; margin:auto; display:block;">
+          <p class="has-text-grey is-size-6" style="margin-top: 0.5em;">
+            Representative MMSI-Bench samples from each category. Please zoom in to inspect image details. Questions and rationales are simplified for brevity; the complete versions appear in the section below. Correct answers are highlighted in green.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Construction Pipeline Section -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Benchmark Construction Pipeline</h2>
+        <div class="content has-text-justified">
+          <img src="static/images/pipeline.jpg" alt="MMSI-Bench Construction Pipeline" style="width:100%; margin:auto; display:block;">
+          <p class="has-text-grey is-size-6" style="margin-top: 0.5em;">
+            Illustration of the MMSI-Bench construction pipeline: images are collected from diverse real-world datasets, relevant image sets are carefully selected, complex QA tasks and detailed reasoning processes are manually annotated, and all data undergo rigorous quality control.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experiment Results -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Leaderboard (2025-05)</h2>
+        <div class="content has-text-justified">
+          <table class="table is-fullwidth is-striped is-centered">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Avg. (%)</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>🥇 <b>Human Level</b></td><td>97.2</td><td>Baseline</td></tr>
+              <tr><td>🥈 o3</td><td>41.0</td><td>Proprietary</td></tr>
+              <tr><td>🥉 GPT-4.5</td><td>40.3</td><td>Proprietary</td></tr>
+              <tr><td>Gemini-2.5-Pro--Thinking</td><td>37.0</td><td>Proprietary</td></tr>
+              <tr><td>Gemini-2.5-Pro</td><td>36.9</td><td>Proprietary</td></tr>
+              <tr><td>Doubao-1.5-pro</td><td>33.0</td><td>Proprietary</td></tr>
+              <tr><td>Qwen2.5-VL-72B</td><td>30.7</td><td>Open-source</td></tr>
+              <tr><td>NVILA-15B</td><td>30.5</td><td>Open-source</td></tr>
+              <tr><td>GPT-4.1</td><td>30.9</td><td>Proprietary</td></tr>
+              <tr><td>GPT-4o</td><td>30.3</td><td>Proprietary</td></tr>
+              <tr><td>Claude-3.7-Sonnet--Thinking</td><td>30.2</td><td>Proprietary</td></tr>
+              <tr><td>Seed1.5-VL</td><td>29.7</td><td>Proprietary</td></tr>
+              <tr><td>DeepSeek-VL2-Small</td><td>28.6</td><td>Open-source</td></tr>
+              <tr><td>InternVL2.5-8B</td><td>28.7</td><td>Open-source</td></tr>
+              <tr><td>InternVL3-78B</td><td>28.5</td><td>Open-source</td></tr>
+              <tr><td>InternVL2.5-78B</td><td>28.5</td><td>Open-source</td></tr>
+              <tr><td>LLaVA-OneVision-72B</td><td>28.4</td><td>Open-source</td></tr>
+              <tr><td>InternVL2.5-2B</td><td>29.0</td><td>Open-source</td></tr>
+              <tr><td>InternVL2.5-26B</td><td>28.0</td><td>Open-source</td></tr>
+              <tr><td>NVILA-8B</td><td>28.1</td><td>Open-source</td></tr>
+              <tr><td>DeepSeek-VL2</td><td>27.1</td><td>Open-source</td></tr>
+              <tr><td>InternVL3-1B</td><td>27.0</td><td>Open-source</td></tr>
+              <tr><td>InternVL3-9B</td><td>26.7</td><td>Open-source</td></tr>
+              <tr><td>Qwen2.5-VL-3B</td><td>26.5</td><td>Open-source</td></tr>
+              <tr><td>InternVL2.5-1B</td><td>26.1</td><td>Open-source</td></tr>
+              <tr><td>InternVL2.5-4B</td><td>26.3</td><td>Open-source</td></tr>
+              <tr><td>InternVL3-8B</td><td>25.7</td><td>Open-source</td></tr>
+              <tr><td>Qwen2.5-VL-7B</td><td>25.9</td><td>Open-source</td></tr>
+              <tr><td>InternVL3-2B</td><td>25.3</td><td>Open-source</td></tr>
+              <tr><td>Llama-3.2-11B-Vision</td><td>25.4</td><td>Open-source</td></tr>
+              <tr><td>🃏 <b>Random Guessing</b></td><td>25.0</td><td>Baseline</td></tr>
+              <tr><td>LLaVA-OneVision-7B</td><td>24.5</td><td>Open-source</td></tr>
+              <tr><td>DeepSeek-VL2-Tiny</td><td>24.0</td><td>Open-source</td></tr>
+              <tr><td>Blind GPT-4o</td><td>22.7</td><td>Baseline</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Error Types Section -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Error Types in Spatial Reasoning</h2>
+        <div class="content has-text-justified">
+          <img src="static/images/4error.jpg" alt="Error Types in MMSI-Bench" style="width:100%; margin:auto; display:block;">
+          <p class="has-text-grey is-size-6" style="margin-top: 0.5em;">
+            Illustration of four error types identified in MLLM spatial reasoning on MMSI-Bench.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Automated Error Analysis Section -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Automated Error Analysis</h2>
+        <div class="content has-text-justified">
+          <img src="static/images/error_three_pie.png" alt="Error Distribution in MLLMs" style="width:100%; margin:auto; display:block;">
+          <p class="has-text-grey is-size-6" style="margin-top: 0.5em;">
+            Distribution of correct and error types across three representative MLLMs. (Analyzed using the automated error analysis pipeline on all MMSI-Bench questions)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Acknowledgment -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Acknowledgment</h2>
+        <div class="content has-text-justified">
+          <p>
+            MMSI-Bench makes use of data from: 
+            <a href="http://www.scan-net.org/" target="_blank">ScanNet</a>, 
+            <a href="https://www.nuscenes.org/" target="_blank">nuScenes</a>, 
+            <a href="https://niessner.github.io/Matterport/" target="_blank">Matterport3D</a>, 
+            <a href="https://ego4d-data.org/" target="_blank">Ego4D</a>, 
+            <a href="https://agibot-world.cn/" target="_blank">AgiBot-World</a>, 
+            <a href="https://roboimagedata.compute.dtu.dk/?page_id=36" target="_blank">DTU</a>, 
+            <a href="https://davischallenge.org/" target="_blank"></a>DAVIS-2017</a>, 
+            and <a href="https://waymo.com/open/" target="_blank"></a>Waymo</a>. We thank these teams for their open-source contributions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--BibTex citation -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{yang2025mmsi,
+  title={MMSI-Bench: A Benchmark for Multi-Image Spatial Intelligence},
+  author={Yang, Sihan and Xu, Runsen and Xie, Yiman and Yang, Sizhe and Li, Mo and Lin, Jingli and Zhu, Chenming and Chen, Xiaochen and Duan, Haodong and Yue, Xiangyu and Lin, Dahua and Wang, Tai and Pang, Jiangmiao},
+  booktitle={ICLR},
+  year={2025}
+}</code></pre>
+  </div>
+</section>
+<!--End BibTex citation -->
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="content is-small">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

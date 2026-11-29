@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
+  <!-- Replace the content tag with appropriate information -->
+  <meta name="description" content="This work presents Multi-SpatialMLLM, a model capable of multi-frame spatial understanding.">
+  <meta property="og:title" content="Multi-SpatialMLLM: Multi-Frame Spatial Understanding with Multi-Modal Large Language Models"/>
+  <meta property="og:description" content="This work presents Multi-SpatialMLLM, a model capable of multi-frame spatial understanding.">
+  <meta property="og:url" content="https://runsenxu.com/projects/Multi-SpatialMLLM"/>
+  
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
+  <meta property="og:image" content="static/images/teaser.jpg" />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+
+  <meta name="twitter:title" content="Multi-SpatialMLLM: Multi-Frame Spatial Understanding with Multi-Modal Large Language Models">
+  <meta name="twitter:description" content="This work presents Multi-SpatialMLLM, a model capable of multi-frame spatial understanding.">
+
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
+  <meta name="twitter:image" content="static/images/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Keywords for your paper to be indexed by-->
+  <meta name="keywords" content="Vision-Language Models, Spatial Understanding, Multi-Modal Large Language Models, 3D Perception">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Multi-SpatialMLLM: Multi-Frame Spatial Understanding with Multi-Modal Large Language Models</title>
+  <link rel="icon" type="image/x-icon" href="static/images/nn2.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <!-- <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script> -->
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+  <!-- <script
+	type="module"
+	src="https://gradio.s3-us-west-2.amazonaws.com/3.41.2/gradio.js"
+  ></script> -->
+</head>
+
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://runsenxu.com">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://runsenxu.com/projects/PointLLM/">
+            PointLLM
+          </a>
+          <a class="navbar-item" href="https://runsenxu.com/projects/VLM-Grounder/">
+            VLM-Grounder
+          </a>
+          <a class="navbar-item" href="https://runsenxu.com/projects/MMSI_Bench/">MMSI-Bench</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-3 publication-title">
+              Multi-SpatialMLLM: Multi-Frame Spatial Understanding with Multi-Modal Large Language Models
+            </h1>
+            <div class="is-size-5 publication-authors">
+              <!-- Paper authors -->
+              <span class="author-block">
+                <a href="https://runsenxu.com" target="_blank">Runsen Xu<sup>2</sup></a>&emsp;</span>
+              <span class="author-block">
+                <a href="https://sites.google.com/view/weiyaowang/home" target="_blank">Weiyao Wang<sup>1</sup></a>&emsp;</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?hl=en&user=XY6Nh9YAAAAJ" target="_blank">Hao Tang<sup>1</sup></a>&emsp;</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=gjSHr6YAAAAJ" target="_blank">Xingyu Chen<sup>1</sup></a>&emsp;</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=rMpcFYgAAAAJ" target="_blank">Xiaodong Wang<sup>1</sup></a>&emsp;</span>
+              <span class="author-block">
+                <a href="https://fujenchu.github.io/" target="_blank">Fu-Jen Chu<sup>1</sup></a>&emsp;</span>
+              <br>
+              <span class="author-block">
+                <a href="http://dahua.site/" target="_blank">Dahua Lin<sup>2</sup></a>&emsp;</span>
+              <span class="author-block">
+                <a href="https://www.linkedin.com/in/matt-feiszli-76b34b/" target="_blank">Matt Feiszli<sup>1</sup></a>&emsp;</span>
+              <span class="author-block">
+                <a href="https://kevinjliang.github.io/" target="_blank">Kevin J. Liang<sup>1</sup></a>&emsp;</span>
+              <br>
+            </div>
+            
+            <div class="is-size-6 publication-authors">
+              <span class="author-block">FAIR, Meta<sup>1</sup>&emsp;The Chinese University of Hong Kong<sup>2</sup><br></span>
+            </div>
+
+            <div class="column has-text-centered">
+                    <div class="publication-links">
+                         <!-- Arxiv PDF link -->
+                      <span class="link-block">
+                        <a href="https://arxiv.org/pdf/2505.17015" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span>
+
+                  <!-- Github link -->
+                  <span class="link-block">
+                    <a href="https://github.com/facebookresearch/Multi-SpatialMLLM" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                <!-- ArXiv abstract Link -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2505.17015" target="_blank" 
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+                </span>
+              
+                <!-- Youtube Link -->
+                <!-- <span class="link-block">
+                  <a href="https://www.youtube.com/watch?v=loxJb2XSrMw" target="_blank" 
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                    </span>
+                    <span>YouTube</span>
+                  </a>
+                </span> -->
+
+                <!-- Models -->
+                <!-- <span class="link-block">
+                  <a href="https://huggingface.co/RunsenXu" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-database"></i>
+                  </span>
+                  <span>Model</span>
+                  </a>
+                </span> -->
+                
+                <!-- Datasets -->
+                <!-- <span class="link-block">
+                  <a href="https://huggingface.co/datasets/Runsen/PointLLM/tree/main" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-database"></i>
+                  </span>
+                  <span>Dataset</span>
+                  </a>
+                </span> -->
+
+                <!-- Demo -->
+                <!-- <span class="link-block">
+                  <a href="http://101.230.144.196" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-laptop-code"></i>
+                </span>
+                <span>Demo</span>
+                </a>
+                </span> -->
+            </div>
+            <br>
+            <div class="is-size-5">
+                <span><strong>CVPR 2026</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser Image -->
+<section class="hero teaser teaser-top-padding">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="static/images/teaser.jpg" id="tree" alt="Teaser image" width="100%" height="120%">
+      <div style="width: 100%; margin: auto;">
+        <p class="subtitle has-text-centered teaser-caption-margin" style="font-size:1.05em;">
+          <strong>Multi-SpatialMLLM:</strong> an MLLM for multi-frame spatial understanding. It can perceive camera and object movement, depth, visual correspondence, objet sizes, etc, supporting different types of input referencing and outputs for these tasks.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End teaser image -->
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <!-- <gradio-app
+      src="http://101.230.144.196:7810"
+      eager="true"
+    ></gradio-app> -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Multi-modal large language models (MLLMs) have rapidly advanced in visual tasks, yet their spatial understanding remains limited to single images, leaving them ill-suited for robotics and other real-world applications that require multi-frame reasoning. In this paper, we propose a framework to equip MLLMs with robust multi-frame spatial understanding by integrating depth perception, visual correspondence, and dynamic perception. Central to our approach is the MultiSPA dataset, a novel, large-scale collection of more than 27 million samples spanning diverse 3D and 4D scenes. Alongside MultiSPA, we introduce a comprehensive benchmark that tests a wide spectrum of spatial tasks under uniform metrics. Our resulting model, Multi-SpatialMLLM, achieves significant gains over baselines and proprietary systems, demonstrating scalable, generalizable multi-frame reasoning. We further observe multi-task benefits and early indications of emergent capabilities in challenging scenarios, and showcase how our model can serve as a multi-frame reward annotator for robotics.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Data Engine and Benchmark</h2>
+        <div class="content has-text-justified">
+          <p>
+          <strong>1. Data engine of static data.</strong> For each static scene, we sample image pairs according to the overlap ratio and calcuate meta spatial information for constructing QA pairs.
+          </p>
+          <img src="static/images/static_data_gen.jpg" alt="Static Data Generation" style="width:95%; margin:auto; display:block;">
+        </div>
+
+        <div class="content has-text-justified">
+          <p>
+          <strong>2. Rigid body segmentation.</strong> We use 4D datasets (4D object tracking datasets) to consruct data for object movement percpetion. To ensure diversity, we develop a rigid body segmentation method to segment the rigid bodies in the dynamic scenes. More data generation modules can be found in the paper.
+          </p>
+          <img src="static/images/dynamic_data_gen.jpg" alt="Dynamic Data Generation" style="width:95%; margin:auto; display:block;">
+        </div>
+
+        <div class="content has-text-justified">
+          <p>
+          <strong>3. MultiSPA dataset and benchmark.</strong> Based on our data engine, we collect a large-scale dataset called <strong>MultiSPA</strong> with more than 27 million samples and develop the <strong>MultiSPA benchmark</strong> focusing on multi-frame spatial understanding. We employ a unified accuracy metric for the benchmark, where each task has its own criteria for determining true positive results.
+          </p>
+          <img src="static/images/benchmark.jpg" alt="MultiSPA dataset and benchmark" style="width:95%; margin:auto; display:block;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Experiment Results</h2>
+        <div class="content has-text-justified">
+          <ol>
+          <li>
+          <strong>Performance of Multi-SpatialMLLM on MultiSPA benchmark.</strong> Our Multi-SpatialMLLM significantly outperforms baselines across both qualitative and quantitative subtasks, demonstrating an average 36% gain and surpassing even larger proprietary models.
+          </li>
+          <img src="static/images/MultiSPA.jpg" alt="MultiSPA benchmark" style="width:70%; margin:auto; display:block;">
+          <p> </p>
+          <li>
+          <strong>Generalization performance.</strong> Multi-SpatialMLLM shows strong generalization capabilities on the held-out BLINK dataset and general VQA benchmarks.
+          </li>
+          <img src="static/images/generalization.jpg" alt="Generalization performance" style="width:50%; margin:auto; display:block;">
+          <p> </p>
+          <li>
+          <strong>Scalable performance.</strong> We find that by scaling up the trainable parameters and training data, Multi-SpatialMLLM can achieve better performance.
+          </li>
+          <img src="static/images/scalability.jpg" alt="Multi-task performance" style="width:50%; margin:auto; display:block;">
+          <p> </p>
+          <li>
+          <strong>Emergent capability.</strong> We find that for some hard spatial understanding tasks, for example, visual correspondence task where distractors are close to the correct point, only large models can achieve better performance through fine-tuning. More can be found in the paper.
+          </li>
+          <img src="static/images/emergence.jpg" alt="Emergent capabilities" style="width:50%; margin:auto; display:block;">
+        </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-5">Robotics Applications</h2>
+        <div class="content has-text-justified">
+          <img src="static/images/robot_app.jpg" alt="Robotics applications" style="width:85%; margin:auto; display:block;">
+          <p style="text-align: center;">
+            Our model can potentially serve as a multi-frame reward annotator for robot learning. It can predict the moving distance of a target object given two frames.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@article{xu2025multi,
+  title={Multi-SpatialMLLM: Multi-Frame Spatial Understanding with Multi-Modal Large Language Models},
+  author={Xu, Runsen and Wang, Weiyao and Tang, Hao and Chen, Xingyu and Wang, Xiaodong and Chu, Fu-Jen and Lin, Dahua and Feiszli, Matt and Liang, Kevin J.},
+  journal={arXiv preprint arXiv:2505.17015},
+  year={2025}
+}</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-6">
+        <div class="content is-small">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+          </p>
+          <div style="display: flex; justify-content: center;">
+            <script type="text/javascript" src="//rf.revolvermaps.com/0/0/8.js?i=5af7w7grbv0&amp;m=0&amp;c=fc0303&amp;cr1=ffffff&amp;f=arial&amp;l=33&amp;s=170&amp;bv=100" async="async"></script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+</html>
